@@ -5,12 +5,29 @@ from schemas import UserLogin, UserDelete, UserCreate, UserOut, RecipeCreate, Re
 import pymysql
 from datetime import datetime
 from security import verify_password, create_access_token, decode_access_token
-
+from fastapi.middleware.cors import CORSMiddleware
+import os
 import io
 import openpyxl
 
 
 app = FastAPI(title="Proyect RecipesAPI", description= "API for family recipes", version="1.0.0")
+
+#lo de abajo para que solo mi app de django pueda usarla
+raw_origins = os.getenv(
+    "CORS_ORIGINS",
+    "http://127.0.0.1:8001,http://localhost:8001",
+)
+allowed_origins = [origin.strip().rstrip("/") for origin in raw_origins.split(",") if origin.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
 
 @app.get("/")
 def read_root():
