@@ -325,7 +325,7 @@ def create_recipe(data:dict) -> dict:
                     item.get("unit_id"),
                     item.get("quantity"),
                     item.get("notes"),
-                    item.get("sort_order",idx),),
+                    item.get("sort_order") or idx,),
                 )
         conn.commit()
         return get_recipe_by_id(recipe_id)
@@ -763,7 +763,7 @@ def modify_recipe(recipe_id: int, data:dict) -> dict | None:
                     item.get("unit_id"),
                     item.get("quantity"),
                     item.get("notes"),
-                    item.get("sort_order",idx),),
+                    item.get("sort_order") or idx,),
                 )
         conn.commit()
         return get_recipe_by_id(recipe_id)
